@@ -1,32 +1,29 @@
 // Graph Representation using Adjacency Matrix (Undirected Graph)
 
 #include <iostream>
+#include <vector>
 using namespace std;
 
 int main()
 {
-
-    // storing
-    int n, m;
-    cin >> n >> m;
-    int adj[n + 1][n + 1] = {0};
-    for (int i = 0; i < m; i++)
+    int vertex, edges;
+    cin >> vertex >> edges;
+    vector<vector<int>> adj(vertex, vector<int>(vertex, 0));
+    int u, v;
+    for (int i = 0; i < edges; i++)
     {
-        int u, v;
         cin >> u >> v;
         adj[u][v] = 1;
         adj[v][u] = 1;
     }
 
-    // printing the matrix
-
-    for (int i = 1; i <= n; i++)
+    for (int i = 0; i < vertex; i++)
     {
-        for (int j = 1; j <= n; j++)
+        for (int j = 0; j < vertex; j++)
         {
-            cout << adj[i][j] << " ";
+            cout << adj[i][j] << ' ';
         }
         cout << endl;
     }
     return 0;
-}
+} 
